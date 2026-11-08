@@ -1,0 +1,13 @@
+/* Contra reembolso con comisión */
+.josracodfee-info { margin: .5rem 0; }
+.josracodfee-description p:last-child { margin-bottom: .5rem; }
+.josracodfee-breakdown { width: 100%; max-width: 420px; border-collapse: collapse; margin: .25rem 0 .5rem; }
+.josracodfee-breakdown td { padding: .25rem 0; border-bottom: 1px solid rgba(0, 0, 0, .08); }
+.josracodfee-breakdown .josracodfee-amount { text-align: right; white-space: nowrap; padding-left: 1rem; }
+.josracodfee-breakdown .josracodfee-total td { font-weight: 700; border-bottom: 0; }
+.josracodfee-product { display: flex; align-items: center; gap: .5rem; margin: .75rem 0; font-size: .95em; }
+.josracodfee-product-icon { flex: 0 0 auto; color: #2e7d32; }
+.josracodfee-confirm .josracodfee-breakdown { margin: 1rem 0 1.5rem; }
+.josracodfee-confirm-logo { max-height: 60px; }
+.josracodfee-confirm-actions { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: space-between; }
+.josracodfee-return small { opacity: .8; }

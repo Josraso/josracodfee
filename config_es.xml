@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<module>
+    <name>josracodfee</name>
+    <displayName><![CDATA[Contra reembolso con comisi&oacute;n]]></displayName>
+    <version><![CDATA[1.0.1]]></version>
+    <description><![CDATA[Pago contra reembolso y pago al recoger con comisi&oacute;n configurable por reglas (transportista, pa&iacute;s, grupo, categor&iacute;as, importe, peso...).]]></description>
+    <author><![CDATA[Jose]]></author>
+    <tab><![CDATA[payments_gateways]]></tab>
+	<confirmUninstall><![CDATA[Se borrarán las reglas y el registro de comisiones de los pedidos. ¿Continuar?]]></confirmUninstall>
+    <is_configurable>1</is_configurable>
+    <need_instance>0</need_instance>
+</module>
