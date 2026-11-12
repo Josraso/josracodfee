@@ -1,5 +1,8 @@
 # Changelog - josracodfee
 
+## 1.0.2
+- Conectado al servidor de actualizaciones de josra: las versiones nuevas se instalan desde la configuración del módulo (y en PS 8.1+ desde el gestor de módulos).
+
 ## 1.0.1
 - Versión en producción en sevimotor (PS 9.2). Primera subida al repositorio.
 - Nota: el correo de nuevo pedido de ps_emailalerts sale con la comisión solo si ps_emailalerts va después de

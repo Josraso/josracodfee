@@ -17,6 +17,7 @@ if (!defined('_PS_VERSION_')) {
 
 require_once dirname(__FILE__) . '/classes/JosraCodfeeRule.php';
 require_once dirname(__FILE__) . '/classes/JosraCodfeeService.php';
+require_once dirname(__FILE__) . '/classes/JosracodfeeUpdater.php';
 
 class Josracodfee extends PaymentModule
 {
@@ -39,7 +40,7 @@ class Josracodfee extends PaymentModule
     {
         $this->name = 'josracodfee';
         $this->tab = 'payments_gateways';
-        $this->version = '1.0.1';
+        $this->version = '1.0.2';
         $this->author = 'Jose';
         $this->need_instance = 0;
         $this->bootstrap = true;
@@ -53,6 +54,23 @@ class Josracodfee extends PaymentModule
         $this->displayName = $this->l('Contra reembolso con comisión');
         $this->description = $this->l('Pago contra reembolso y pago al recoger con comisión configurable por reglas (transportista, país, grupo, categorías, importe, peso...).');
         $this->confirmUninstall = $this->l('Se borrarán las reglas y el registro de comisiones de los pedidos. ¿Continuar?');
+    }
+
+    public function getUpdater()
+    {
+        return new JosracodfeeUpdater($this);
+    }
+
+    /** Aviso periódico al servidor de actualizaciones (solo en el back-office) */
+    public function hookActionAdminControllerSetMedia($params)
+    {
+        $this->getUpdater()->maybePing();
+    }
+
+    /** PS 8.1+: la versión nueva aparece en Gestor de módulos > Actualizaciones */
+    public function hookActionListModules($params)
+    {
+        return $this->getUpdater()->getNativeModuleList();
     }
 
     /* ==================================================================
@@ -75,6 +93,7 @@ class Josracodfee extends PaymentModule
                 'displayProductAdditionalInfo',
                 'actionFrontControllerSetMedia',
             ])
+            || !$this->getUpdater()->registerHooks()
         ) {
             return false;
         }
@@ -94,6 +113,11 @@ class Josracodfee extends PaymentModule
 
     public function uninstall()
     {
+        $this->getUpdater()->notifyUninstall();
+        Configuration::deleteByName('JOSRACODFEE_UPD_TS');
+        Configuration::deleteByName('JOSRACODFEE_UPD_INFO');
+        Configuration::deleteByName('JOSRACODFEE_UPD_SU');
+        Configuration::deleteByName('JOSRACODFEE_UPD_LT');
         $this->uninstallDb();
         Configuration::deleteByName(self::CFG_BO_ORDERS);
         Configuration::deleteByName(self::CFG_SUMMARY);
@@ -860,7 +884,9 @@ class Josracodfee extends PaymentModule
 
     public function getContent()
     {
-        $output = '';
+        // Servidor de actualizaciones: botones del panel, hooks y upgrades pendientes
+        $updater = $this->getUpdater();
+        $output = $updater->processRequest();
         $table = self::TABLE;
         $id_rule = (int) Tools::getValue('id_josracodfee_rule');
 
@@ -926,7 +952,15 @@ class Josracodfee extends PaymentModule
             return $output . $this->renderRuleForm(Tools::isSubmit('add' . $table) ? 0 : $id_rule);
         }
 
-        return $output . $this->renderRulesList() . $this->renderSettingsForm() . $this->renderImportForm();
+        $forms = $this->renderRulesList() . $this->renderSettingsForm() . $this->renderImportForm();
+
+        // Panel de actualizaciones: arriba si hay versión nueva, abajo si no
+        $info = $updater->getInfo();
+        $panel = $updater->renderPanel();
+
+        return !empty($info['update_available'])
+            ? $output . $panel . $forms
+            : $output . $forms . $panel;
     }
 
     private function getConfigUrl($extra = '')
