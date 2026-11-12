@@ -40,7 +40,7 @@ class Josracodfee extends PaymentModule
     {
         $this->name = 'josracodfee';
         $this->tab = 'payments_gateways';
-        $this->version = '1.0.2';
+        $this->version = '1.0.3';
         $this->author = 'Jose';
         $this->need_instance = 0;
         $this->bootstrap = true;
